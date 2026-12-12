@@ -80,4 +80,10 @@ restored_id=1
 restore_verification=passed
 ```
 
-The temporary containers, volumes, and dump were removed after verification. The concrete GitHub Actions run link and Grafana screenshot still need to be added before submission.
+The temporary containers, volumes, and dump were removed after verification. The Grafana screenshot still needs to be added before submission.
+
+## CI run
+
+Latest successful GitHub Actions run:
+
+https://github.com/bencenemethdev/url-monitoring/actions/runs/49022395829
