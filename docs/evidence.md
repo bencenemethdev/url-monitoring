@@ -1,0 +1,65 @@
+# Beadási bizonyítékok
+
+Ez a dokumentum a projekt reprodukciójához és értékeléséhez szükséges bizonyítékok helye. A `[kitöltendő]` részeket a beadás előtt tényleges futási eredményekkel kell kiegészíteni; előre nem állítunk valódi cloud- vagy CI-eredményt.
+
+## Automatizált ellenőrzések
+
+- CI workflow: `[kitöltendő: GitHub Actions futás linkje]`
+- Python 3.10 és 3.12 tesztek: `[kitöltendő: zöld futás]`
+- Ruff lint: `[kitöltendő: zöld futás]`
+- Dependency audit: `[kitöltendő: zöld futás]`
+- Trivy source/image scan: `[kitöltendő: zöld futás]`
+- SBOM artifact: `[kitöltendő: artifact linkje vagy neve]`
+- Compose smoke test: a CI `compose-smoke` jobja ellenőrzi az API readiness-t, Prometheus readiness-t és Grafana health választ.
+
+## Felhasználói folyamat és helyreállítás
+
+Az automatizált fő folyamat:
+
+```text
+monitor létrehozása → ütemezett HTTP check → 503 hiba rögzítése
+→ következő 200 válasz → history és SLO lekérdezése
+```
+
+Futtatás:
+
+```powershell
+pytest tests/test_api.py::test_monitor_flow_records_failure_recovery_and_slo
+```
+
+Eredmény: `[kitöltendő: pytest kimenet]`
+
+## Backup és restore bizonyíték
+
+Futtatási napló vagy képernyőkép helye: `[kitöltendő]`
+
+Ellenőrzési sorrend:
+
+1. `restore-probe` monitor létrehozása.
+2. `pg_dump --format=custom` mentés készítése.
+3. A rekord törlése.
+4. `pg_restore --clean --if-exists --no-owner` futtatása.
+5. A rekord API-n keresztüli újbóli lekérdezése.
+
+Elvárt eredmény: a törölt `restore-probe` rekord a restore után ismét lekérdezhető.
+
+## Deploy, verziózás és rollback
+
+- Release tag: `[kitöltendő: például v1.0.0]`
+- CI-gated deploy: `[kitöltendő: Render deploy link vagy időpont]`
+- Health/readiness ellenőrzés: `[kitöltendő]`
+- Rollback vagy Git revert: `[kitöltendő: commit/tag és eredmény]`
+
+## Megfigyelhetőség
+
+- Grafana dashboard képernyőkép: `[kitöltendő]`
+- Prometheus metrikák: `uptime_availability_ratio`, `uptime_checks_total`, `uptime_check_latency_seconds`
+- Strukturált JSON log példa: `[kitöltendő]`
+- SLO cél: legalább 99% sikeres ellenőrzés a dokumentált megfigyelési ablakban.
+
+## Titokkezelés
+
+- Valódi titok nincs a repositoryban.
+- A helyi `.env` a `.gitignore` része.
+- A cloud `DATABASE_URL` és `API_KEY` szolgáltatói secret/env beállításként szerepel.
+- A scheduled workflow az API-kulcsot GitHub Secretből olvassa.
