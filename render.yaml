@@ -6,7 +6,6 @@ services:
     region: frankfurt
     healthCheckPath: /health
     autoDeployTrigger: checksPass
-    dockerCommand: alembic upgrade head && exec python -m app.server
     envVars:
       - key: APP_ENV
         value: production
