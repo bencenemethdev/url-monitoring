@@ -38,7 +38,7 @@ Futtatási napló vagy képernyőkép helye: `[kitöltendő]`
 Ellenőrzési sorrend:
 
 1. `restore-probe` monitor létrehozása.
-2. `pg_dump --format=custom` mentés készítése.
+2. `./ops/backup.ps1` vagy `pg_dump --format=custom` mentés készítése.
 3. A rekord törlése.
 4. `pg_restore --clean --if-exists --no-owner` futtatása.
 5. A rekord API-n keresztüli újbóli lekérdezése.
@@ -55,6 +55,7 @@ Elvárt eredmény: a törölt `restore-probe` rekord a restore után ismét lek�
 ## Megfigyelhetőség
 
 - Grafana dashboard képernyőkép: `[kitöltendő]`
+- Render deployment: `d88a487` commit, szolgáltatás live és `/health` 200 választ adott.
 - Prometheus metrikák: `uptime_availability_ratio`, `uptime_checks_total`, `uptime_check_latency_seconds`
 - Strukturált JSON log példa: `[kitöltendő]`
 - SLO cél: legalább 99% sikeres ellenőrzés a dokumentált megfigyelési ablakban.
@@ -65,3 +66,18 @@ Elvárt eredmény: a törölt `restore-probe` rekord a restore után ismét lek�
 - A helyi `.env` a `.gitignore` része.
 - A cloud `DATABASE_URL` és `API_KEY` szolgáltatói secret/env beállításként szerepel.
 - A scheduled workflow az API-kulcsot GitHub Secretből olvassa.
+
+## Actual local recovery evidence
+
+The recovery scripts were executed against a disposable local Docker Compose PostgreSQL database on 2026-12-12:
+
+```text
+created_id=1
+Backup created successfully.
+deleted_before_restore=true
+Restore completed successfully.
+restored_id=1
+restore_verification=passed
+```
+
+The temporary containers, volumes, and dump were removed after verification. The concrete GitHub Actions run link and Grafana screenshot still need to be added before submission.

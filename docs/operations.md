@@ -21,7 +21,7 @@ A mérési SLI próbaalapú és nem felhasználói kérésalapú rendelkezésre 
 
 ## Lokális mentés és helyreállítási próba
 
-README [Mentés és visszaállítás](../README.md#mentés-és-visszaállítás) részében találhatók a `pg_dump` és `pg_restore` parancsok. A próba lépései:
+README [Mentés és visszaállítás](../README.md#mentés-és-visszaállítás) részében és az `ops/backup.ps1`, `ops/restore.ps1` scriptekben találhatók a `pg_dump` és `pg_restore` parancsok. A próba lépései:
 
 1. Hozz létre tesztmonitort és ellenőrzési rekordot.
 2. Készíts egy custom-format dumpot a `backups` mappába.
