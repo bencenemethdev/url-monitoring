@@ -1,0 +1,28 @@
+name: Run due cloud checks
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-due:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger due checks on the hosted service
+        env:
+          MONITORING_API_URL: ${{ vars.MONITORING_API_URL }}
+          API_KEY: ${{ secrets.MONITORING_API_KEY }}
+        run: |
+          if [ -z "$MONITORING_API_URL" ] || [ -z "$API_KEY" ]; then
+            echo "Configure MONITORING_API_URL and MONITORING_API_KEY before enabling cloud checks." >&2
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error \
+            --retry 4 --retry-all-errors --retry-delay 15 --max-time 120 \
+            -X POST \
+            -H "Authorization: Bearer ${API_KEY}" \
+            "${MONITORING_API_URL%/}/internal/checks/run-due"
