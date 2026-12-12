@@ -9,3 +9,6 @@ uptime.db
 backups/
 sbom.json
 pip-audit.json
+.neon
+node_modules/
+.env.local

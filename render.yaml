@@ -12,6 +12,8 @@ services:
         value: production
       - key: DATABASE_URL
         sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
       - key: API_KEY
         sync: false
       - key: MIN_MONITOR_INTERVAL_SECONDS

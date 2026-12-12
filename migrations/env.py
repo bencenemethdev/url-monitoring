@@ -1,3 +1,5 @@
+import os
+
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
@@ -5,9 +7,14 @@ from app import models
 from app.config import Settings
 
 config = context.config
-config.set_main_option(
-    "sqlalchemy.url", Settings.from_env().database_url.replace("%", "%%")
+migration_url = os.environ.get(
+    "DATABASE_URL_UNPOOLED", Settings.from_env().database_url
 )
+if migration_url.startswith("postgresql://"):
+    migration_url = "postgresql+psycopg://" + migration_url.removeprefix(
+        "postgresql://"
+    )
+config.set_main_option("sqlalchemy.url", migration_url.replace("%", "%%"))
 target_metadata = models.Base.metadata
 
 

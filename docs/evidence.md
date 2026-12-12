@@ -11,6 +11,8 @@ Ez a dokumentum a projekt reprodukciójához és értékeléséhez szükséges b
 - Trivy source/image scan: `[kitöltendő: zöld futás]`
 - SBOM artifact: `[kitöltendő: artifact linkje vagy neve]`
 - Compose smoke test: a CI `compose-smoke` jobja ellenőrzi az API readiness-t, Prometheus readiness-t és Grafana health választ.
+- Neon policy build: `npm run build` sikeres; a production branch állapota egyezik a `neon.ts` policyval.
+- Neon E2E: Dockerből futó API migrált, monitort hozott létre, 200-as checket rögzített és 100%-os SLO-t adott; a próbarekord törölve lett.
 
 ## Felhasználói folyamat és helyreállítás
 

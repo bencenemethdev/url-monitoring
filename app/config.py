@@ -1,6 +1,13 @@
 import os
 from dataclasses import dataclass
 
+from dotenv import load_dotenv
+
+# Neon CLI writes the linked branch environment to .env.local. Explicit
+# process environment variables remain authoritative for containers and hosts.
+load_dotenv(".env.local", override=False)
+load_dotenv(".env", override=False)
+
 
 @dataclass(frozen=True)
 class Settings:
