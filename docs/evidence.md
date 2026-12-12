@@ -97,3 +97,5 @@ Successful scheduled cloud check workflow:
 https://github.com/bencenemethdev/url-monitoring/actions/runs/49024865460
 
 Grafana dashboard screenshot: `grafana_screenshot.jpg` in the repository root. It shows the provisioned Uptime Watch dashboard with availability, checks per second, p95 latency, and API request rate data.
+
+Render rollback screenshot: `rollback_deploy_works_in_render.jpg` in the repository root. It shows a successful Dashboard rollback and subsequent `/health` checks returning HTTP 200.
