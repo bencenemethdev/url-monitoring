@@ -12,6 +12,12 @@ load_dotenv(".env", override=False)
 def clean_database_url(value: str) -> str:
     """Normalize a copied connection string without changing its credentials."""
     cleaned = value.strip()
+    assignment_name, separator, assignment_value = cleaned.partition("=")
+    if separator and assignment_name.strip().upper() in {
+        "DATABASE_URL",
+        "DATABASE_URL_UNPOOLED",
+    }:
+        cleaned = assignment_value.strip()
     if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in ('"', "'"):
         cleaned = cleaned[1:-1].strip()
     return cleaned

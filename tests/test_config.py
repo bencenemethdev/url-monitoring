@@ -22,3 +22,9 @@ def test_database_url_strips_copied_outer_quotes():
     assert clean_database_url('  "postgresql://db.example/neondb"  ') == (
         "postgresql://db.example/neondb"
     )
+
+
+def test_database_url_strips_copied_env_assignment():
+    assert clean_database_url(
+        'DATABASE_URL_UNPOOLED="postgresql://db.example/neondb"'
+    ) == "postgresql://db.example/neondb"
