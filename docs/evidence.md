@@ -87,3 +87,7 @@ The temporary containers, volumes, and dump were removed after verification. The
 Latest successful GitHub Actions run:
 
 https://github.com/bencenemethdev/url-monitoring/actions/runs/49022395829
+
+Successful `v1.0.0` release workflow, including image publication and release artifacts:
+
+https://github.com/bencenemethdev/url-monitoring/actions/runs/49022720895
