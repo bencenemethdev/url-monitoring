@@ -1,6 +1,6 @@
 import pytest
 
-from app.config import Settings
+from app.config import Settings, clean_database_url
 
 
 def test_production_requires_postgresql():
@@ -16,3 +16,9 @@ def test_production_requires_postgresql():
 
     with pytest.raises(RuntimeError, match="PostgreSQL"):
         settings.validate()
+
+
+def test_database_url_strips_copied_outer_quotes():
+    assert clean_database_url('  "postgresql://db.example/neondb"  ') == (
+        "postgresql://db.example/neondb"
+    )

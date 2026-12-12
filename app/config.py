@@ -9,6 +9,14 @@ load_dotenv(".env.local", override=False)
 load_dotenv(".env", override=False)
 
 
+def clean_database_url(value: str) -> str:
+    """Normalize a copied connection string without changing its credentials."""
+    cleaned = value.strip()
+    if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in ('"', "'"):
+        cleaned = cleaned[1:-1].strip()
+    return cleaned
+
+
 @dataclass(frozen=True)
 class Settings:
     database_url: str
@@ -22,8 +30,8 @@ class Settings:
     @classmethod
     def from_env(cls) -> "Settings":
         return cls(
-            database_url=os.environ.get(
-                "DATABASE_URL", "sqlite+pysqlite:///./uptime.db"
+            database_url=clean_database_url(
+                os.environ.get("DATABASE_URL", "sqlite+pysqlite:///./uptime.db")
             ),
             api_key=os.environ.get("API_KEY", ""),
             environment=os.environ.get("APP_ENV", "development"),

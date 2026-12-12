@@ -4,11 +4,11 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from app import models
-from app.config import Settings
+from app.config import Settings, clean_database_url
 
 config = context.config
-migration_url = os.environ.get(
-    "DATABASE_URL_UNPOOLED", Settings.from_env().database_url
+migration_url = clean_database_url(
+    os.environ.get("DATABASE_URL_UNPOOLED") or Settings.from_env().database_url
 )
 if migration_url.startswith("postgresql://"):
     migration_url = "postgresql+psycopg://" + migration_url.removeprefix(
