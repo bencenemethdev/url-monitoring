@@ -91,3 +91,5 @@ https://github.com/bencenemethdev/url-monitoring/actions/runs/49022395829
 Successful `v1.0.0` release workflow, including image publication and release artifacts:
 
 https://github.com/bencenemethdev/url-monitoring/actions/runs/49022720895
+
+Grafana dashboard screenshot: `grafana_screenshot.jpg` in the repository root. It shows the provisioned Uptime Watch dashboard with availability, checks per second, p95 latency, and API request rate data.
